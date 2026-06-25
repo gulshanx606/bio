@@ -1,0 +1,92 @@
+/* ================================================================
+   RESUME.CSS — Screen chrome only.
+   ALL layout (two-col, bullets) is done with <table> inline in
+   the HTML so both browser-print and Word render identically.
+   ================================================================ */
+@charset "UTF-8";
+
+/* ── Print page ──────────────────────────────────────────────── */
+@page {
+  size: A4 portrait;
+  margin: 2.54cm 2.54cm;
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Base ────────────────────────────────────────────────────── */
+html, body {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 10pt;
+  color: #000;
+  background: #c8c8c8;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────── */
+#toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  background: #3c3c3c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  z-index: 9999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+.tb-logo { font-size: 13px; font-weight: 700; color: #f0f0f0; margin-right: 6px; }
+.tb-sep  { width: 1px; height: 22px; background: rgba(255,255,255,0.18); flex-shrink: 0; }
+.tb-hint { font-size: 11px; color: #999; margin-left: auto; }
+.tb-btn  {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
+  border: none;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.tb-btn:hover { opacity: 0.85; }
+.tb-pdf  { background: #1a73e8; color: #fff; }
+.tb-docx { background: #2b5eb4; color: #fff; }
+
+/* ── Page wrapper ────────────────────────────────────────────── */
+#page-wrapper {
+  padding: 60px 0 40px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ── Paper ───────────────────────────────────────────────────── */
+#resume {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  padding: 2.54cm 2.54cm;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.25);
+  /* Typography — inherited by all inline elements */
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.38;
+  color: #000;
+}
+
+/* ── Print overrides ─────────────────────────────────────────── */
+@media print {
+  html, body { background: #fff; }
+  #toolbar { display: none !important; }
+  #page-wrapper { padding: 0; display: block; min-height: auto; }
+  #resume {
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+  a { color: #1155CC !important; text-decoration: none; }
+}

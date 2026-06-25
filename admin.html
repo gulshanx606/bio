@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — GK Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505; --bg2: #0d0d0d; --bg3: #111111;
+      --red: #FF2B2B; --red-sm: rgba(255,43,43,0.08); --red-md: rgba(255,43,43,0.25);
+      --border: rgba(255,255,255,0.07); --border-red: rgba(255,43,43,0.3);
+      --text: #ffffff; --text-gray: #a0a0a0; --text-muted: #555;
+      --radius: 12px; --font: 'Poppins', sans-serif; --fontb: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html, body { height:100%; font-family: var(--fontb); background: var(--bg); color: var(--text); overflow-x:hidden; }
+    a { color: inherit; text-decoration:none; }
+
+    /* ── Login Screen ───────────────────────────── */
+    #loginScreen {
+      position: fixed; inset:0; background: var(--bg);
+      display: flex; align-items:center; justify-content:center; z-index:100;
+    }
+    .login-card {
+      width: 420px; max-width: 92vw;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 60px var(--red-sm);
+    }
+    .login-logo {
+      font-family: var(--font);
+      font-size: 52px; font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 0 30px var(--red-md);
+      margin-bottom: 8px;
+    }
+    .login-subtitle { font-size:13px; color:var(--text-muted); margin-bottom:36px; letter-spacing:2px; text-transform:uppercase; }
+    .login-input {
+      width:100%; padding:14px 18px;
+      background: var(--bg3); border:1px solid var(--border);
+      border-radius:var(--radius); color:var(--text); font-size:14px;
+      outline:none; transition: border-color .2s, box-shadow .2s;
+      font-family:var(--fontb);
+    }
+    .login-input:focus { border-color:var(--red); box-shadow:0 0 0 3px var(--red-sm); }
+    .login-btn {
+      width:100%; padding:14px;
+      background: linear-gradient(135deg, var(--red), #8B0000);
+      border:none; border-radius:var(--radius);
+      color:#fff; font-family:var(--font); font-size:15px; font-weight:700;
+      cursor:pointer; margin-top:16px; transition: transform .2s, box-shadow .2s;
+    }
+    .login-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px var(--red-md); }
+    #loginError {
+      display:none; color:var(--red); font-size:13px;
+      margin-top:12px; padding:10px; background:var(--red-sm);
+      border:1px solid var(--border-red); border-radius:8px;
+    }
+
+    /* ── Editor Screen ──────────────────────────── */
+    #editorScreen { display:none; min-height:100vh; }
+
+    /* Sidebar */
+    .admin-sidebar {
+      position: fixed; top:0; left:0; bottom:0; width:260px;
+      background: var(--bg2); border-right:1px solid var(--border);
+      display: flex; flex-direction:column; z-index:50; overflow-y:auto;
+    }
+    .admin-sidebar-logo {
+      padding:28px 24px 20px;
+      border-bottom:1px solid var(--border);
+    }
+    .admin-sidebar-logo-text { font-family:var(--font); font-size:22px; font-weight:800; color:var(--red); }
+    .admin-sidebar-subtitle  { font-size:11px; color:var(--text-muted); margin-top:2px; }
+
+    .admin-nav { padding:16px 0; flex:1; }
+    .admin-tab {
+      display:flex; align-items:center; gap:12px;
+      padding:12px 24px; font-size:13px; font-weight:500; font-family:var(--font);
+      color:var(--text-gray); cursor:pointer; border:none; background:none; width:100%;
+      transition: background .15s, color .15s; border-left:3px solid transparent;
+    }
+    .admin-tab:hover { background:var(--red-sm); color:var(--text); }
+    .admin-tab.active { background:var(--red-sm); color:var(--red); border-left-color:var(--red); }
+    .admin-tab i { font-size:16px; }
+
+    .admin-sidebar-actions { padding:20px 16px; border-top:1px solid var(--border); }
+    .sidebar-btn {
+      display:flex; align-items:center; gap:8px;
+      width:100%; padding:10px 14px; margin-bottom:8px;
+      border-radius:8px; font-size:13px; font-family:var(--font); font-weight:500;
+      cursor:pointer; border:1px solid var(--border); background:var(--bg3);
+      color:var(--text-gray); transition: all .15s;
+    }
+    .sidebar-btn:hover { border-color:var(--border-red); color:var(--red); }
+    .sidebar-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+    .sidebar-btn.primary:hover { opacity:.9; }
+
+    /* Main Content */
+    .admin-main { margin-left:260px; min-height:100vh; display:flex; flex-direction:column; }
+    .admin-topbar {
+      position:sticky; top:0; z-index:40;
+      background:rgba(5,5,5,0.92); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:16px 32px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .admin-topbar-title { font-family:var(--font); font-size:18px; font-weight:700; }
+    .admin-topbar-actions { display:flex; gap:10px; }
+    .topbar-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:9px 18px; border-radius:8px; font-size:13px; font-family:var(--font); font-weight:600;
+      cursor:pointer; border:1px solid var(--border); background:var(--bg2); color:var(--text-gray);
+      transition:all .15s;
+    }
+    .topbar-btn:hover { border-color:var(--border-red); color:var(--red); }
+    .topbar-btn.danger { border-color:var(--border-red); color:var(--red); }
+    .topbar-btn.success { background:var(--red); border-color:var(--red); color:#fff; }
+    .topbar-btn.success:hover { opacity:.9; }
+
+    /* Panels */
+    .admin-content { padding:32px; flex:1; }
+    .admin-panel { display:none; }
+    .admin-panel.active { display:block; }
+
+    /* Section card */
+    .admin-card {
+      background:var(--bg2); border:1px solid var(--border); border-radius:16px;
+      padding:28px; margin-bottom:24px;
+    }
+    .admin-card-title {
+      font-family:var(--font); font-size:16px; font-weight:700;
+      margin-bottom:20px; color:var(--text); display:flex; align-items:center; justify-content:space-between;
+    }
+
+    /* Form elements */
+    .admin-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px; display:block; font-family:var(--font); }
+    .admin-input {
+      width:100%; padding:11px 14px;
+      background:var(--bg3); border:1px solid var(--border);
+      border-radius:8px; color:var(--text); font-size:13px; font-family:var(--fontb);
+      outline:none; transition:border-color .15s, box-shadow .15s; resize:vertical;
+    }
+    .admin-input:focus { border-color:var(--red); box-shadow:0 0 0 2px var(--red-sm); }
+    .admin-mb { margin-bottom:14px; }
+
+    /* Item cards (skills, exp, etc.) */
+    .admin-item {
+      background:var(--bg3); border:1px solid var(--border);
+      border-radius:10px; padding:18px; margin-bottom:12px;
+    }
+    .admin-item-header {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:14px;
+    }
+    .admin-item-title { font-family:var(--font); font-size:14px; font-weight:600; color:var(--red); }
+    .admin-btn-remove {
+      padding:5px 8px; background:rgba(255,43,43,0.08); border:1px solid var(--border-red);
+      border-radius:6px; color:var(--red); cursor:pointer; font-size:13px; transition:all .15s;
+    }
+    .admin-btn-remove:hover { background:rgba(255,43,43,0.2); }
+    .admin-btn-add {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:9px 18px; background:var(--red-sm); border:1px solid var(--border-red);
+      border-radius:8px; color:var(--red); font-size:13px; font-family:var(--font); font-weight:600;
+      cursor:pointer; transition:all .15s; margin-top:4px;
+    }
+    .admin-btn-add:hover { background:var(--red-md); }
+
+    /* Live Preview */
+    #livePreview {
+      border:1px solid var(--border); border-radius:12px;
+      overflow:hidden; min-height:400px; background:#fff;
+    }
+
+    /* Toast */
+    .admin-toast {
+      position:fixed; bottom:24px; right:24px; z-index:9999;
+      padding:14px 24px; border-radius:10px; font-size:13px; font-weight:600;
+      opacity:0; transform:translateY(20px); transition: all .3s; pointer-events:none;
+      font-family:var(--font);
+    }
+    .admin-toast.show { opacity:1; transform:translateY(0); }
+    .admin-toast.success { background:#14532d; border:1px solid #166534; color:#4ade80; }
+    .admin-toast.error   { background:rgba(127,0,0,.5); border:1px solid var(--border-red); color:var(--red); }
+
+    /* ── Responsive ─────────────────────────────── */
+    @media (max-width:767px) {
+      .admin-sidebar { width:0; overflow:hidden; }
+      .admin-main    { margin-left:0; }
+      .admin-content { padding:16px; }
+      .admin-topbar  { padding:14px 16px; flex-wrap:wrap; gap:10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ Login Screen ═══════════════════════════════════════════════ -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">GK</div>
+      <div class="login-subtitle">Portfolio Admin Panel</div>
+      <form id="loginForm">
+        <input type="password" id="adminPassword" class="login-input" placeholder="Enter admin password" required autocomplete="current-password">
+        <button type="submit" class="login-btn">
+          <i class="bi bi-shield-lock-fill me-2"></i>Access Panel
+        </button>
+      </form>
+      <div id="loginError"><i class="bi bi-exclamation-circle me-2"></i>Incorrect password. Please try again.</div>
+    </div>
+  </div>
+
+  <!-- ══ Editor Screen ═══════════════════════════════════════════════ -->
+  <div id="editorScreen">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <div class="admin-sidebar-logo-text">GK Admin</div>
+        <div class="admin-sidebar-subtitle">Portfolio Manager</div>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-tab active" data-target="panelPersonal"><i class="bi bi-person-fill"></i>Personal Info</button>
+        <button class="admin-tab" data-target="panelSkills"><i class="bi bi-cpu-fill"></i>Skills</button>
+        <button class="admin-tab" data-target="panelExp"><i class="bi bi-briefcase-fill"></i>Experience</button>
+        <button class="admin-tab" data-target="panelProjects"><i class="bi bi-folder-fill"></i>Projects</button>
+        <button class="admin-tab" data-target="panelEdu"><i class="bi bi-mortarboard-fill"></i>Education</button>
+        <button class="admin-tab" data-target="panelCerts"><i class="bi bi-award-fill"></i>Certifications</button>
+        <button class="admin-tab" data-target="panelPreview"><i class="bi bi-eye-fill"></i>Preview</button>
+      </nav>
+
+      <div class="admin-sidebar-actions">
+        <button class="sidebar-btn primary" id="btnSave">
+          <i class="bi bi-floppy-fill"></i>Save Changes
+        </button>
+        <button class="sidebar-btn" id="btnExport">
+          <i class="bi bi-download"></i>Export JSON
+        </button>
+        <button class="sidebar-btn" id="btnDownloadPDF">
+          <i class="bi bi-file-earmark-pdf"></i>Download PDF
+        </button>
+        <button class="sidebar-btn" id="btnDownloadTXT">
+          <i class="bi bi-file-text"></i>Download TXT
+        </button>
+        <button class="sidebar-btn" id="btnClearStorage">
+          <i class="bi bi-arrow-counterclockwise"></i>Reset to File
+        </button>
+        <button class="sidebar-btn" id="btnLogout" style="color:#FF6B6B;border-color:rgba(255,43,43,0.2)">
+          <i class="bi bi-box-arrow-right"></i>Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-topbar-title"><i class="bi bi-shield-check-fill text-danger me-2"></i>Portfolio Admin Panel</div>
+        <div class="admin-topbar-actions">
+          <a href="index.html" target="_blank" class="topbar-btn"><i class="bi bi-eye"></i>View Site</a>
+          <button class="topbar-btn success" id="btnSaveTop">
+            <i class="bi bi-floppy-fill"></i>Save
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- Personal Info Panel -->
+        <div class="admin-panel active" id="panelPersonal">
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-person-fill me-2" style="color:var(--red)"></i>Personal Information</span></div>
+            <div class="row g-3">
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label">Full Name</label>
+                <input class="admin-input" id="editName" placeholder="Your full name">
+              </div>
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label">Email Address</label>
+                <input class="admin-input" id="editEmail" type="email" placeholder="email@example.com">
+              </div>
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label">Phone Number</label>
+                <input class="admin-input" id="editPhone" placeholder="+91 ...">
+              </div>
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label">Location</label>
+                <input class="admin-input" id="editLocation" placeholder="City, Country">
+              </div>
+              <!-- <div class="col-md-6 admin-mb">
+                <label class="admin-label">Availability Status</label>
+                <input class="admin-input" id="editAvailability" placeholder="Open to Opportunities">
+              </div>
+              <div class="col-12 admin-mb">
+                <label class="admin-label">Hero Subtitle</label>
+                <input class="admin-input" id="editSubtitle" placeholder="One-line description">
+              </div>
+              <div class="col-12 admin-mb">
+                <label class="admin-label">About / Bio</label>
+                <textarea class="admin-input" id="editAbout" rows="5" placeholder="Professional summary..."></textarea>
+              </div> -->
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-share-fill me-2" style="color:var(--red)"></i>Social Links</span></div>
+            <div class="row g-3">
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label"><i class="bi bi-github me-1"></i>GitHub URL</label>
+                <input class="admin-input" id="editGithub" placeholder="https://github.com/...">
+              </div>
+              <div class="col-md-6 admin-mb">
+                <label class="admin-label"><i class="bi bi-linkedin me-1"></i>LinkedIn URL</label>
+                <input class="admin-input" id="editLinkedin" placeholder="https://linkedin.com/in/...">
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-trophy-fill me-2" style="color:var(--red)"></i>Key Highlights <em style="font-size:11px;color:var(--text-muted);font-style:normal;font-weight:400;font-family:var(--fontb)">(shown in PDF)</em></span></div>
+            <label class="admin-label" style="margin-bottom:8px">One highlight per line — each line becomes a bullet in the PDF Key Highlights section</label>
+            <textarea class="admin-input" id="editKeyHighlights" rows="5" placeholder="Enter one highlight per line..."></textarea>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-star-fill me-2" style="color:var(--red)"></i>Achievements <em style="font-size:11px;color:var(--text-muted);font-style:normal;font-weight:400;font-family:var(--fontb)">(shown in PDF)</em></span></div>
+            <label class="admin-label" style="margin-bottom:8px">One achievement per line — each line becomes a bullet in the PDF Achievements section</label>
+            <textarea class="admin-input" id="editAchievements" rows="5" placeholder="Enter one achievement per line..."></textarea>
+          </div>
+        </div>
+
+        <!-- Skills Panel -->
+        <div class="admin-panel" id="panelSkills">
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-list-ul me-2" style="color:var(--red)"></i>Skills by Category <em style="font-size:11px;color:var(--text-muted);font-style:normal;font-weight:400;font-family:var(--fontb)">(shown in PDF)</em></span>
+              <button class="admin-btn-add" id="addSkillCat"><i class="bi bi-plus-lg"></i>Add Skill Category</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">These category groups appear in the PDF resume. Edit the category name and comma-separated skills text exactly as you want it to appear.</p>
+            <div id="skillCatsEditor"></div>
+          </div>
+          <!-- <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-cpu-fill me-2" style="color:var(--red)"></i>Skill Bars <em style="font-size:11px;color:var(--text-muted);font-style:normal;font-weight:400;font-family:var(--fontb)">(used on portfolio website)</em></span>
+              <button class="admin-btn-add" id="addSkill"><i class="bi bi-plus-lg"></i>Add Skill</button>
+            </div>
+            <div id="skillsEditor"></div>
+          </div> -->
+        </div>
+
+        <!-- Experience Panel -->
+        <div class="admin-panel" id="panelExp">
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-briefcase-fill me-2" style="color:var(--red)"></i>Work Experience</span>
+              <button class="admin-btn-add" id="addExperience"><i class="bi bi-plus-lg"></i>Add Position</button>
+            </div>
+            <div id="expEditor"></div>
+          </div>
+        </div>
+
+        <!-- Projects Panel -->
+        <div class="admin-panel" id="panelProjects">
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-folder-fill me-2" style="color:var(--red)"></i>Projects</span>
+              <button class="admin-btn-add" id="addProject"><i class="bi bi-plus-lg"></i>Add Project</button>
+            </div>
+            <div id="projEditor"></div>
+          </div>
+        </div>
+
+        <!-- Education Panel -->
+        <div class="admin-panel" id="panelEdu">
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-mortarboard-fill me-2" style="color:var(--red)"></i>Education</span>
+              <button class="admin-btn-add" id="addEdu"><i class="bi bi-plus-lg"></i>Add Education</button>
+            </div>
+            <div id="eduEditor"></div>
+          </div>
+        </div>
+
+        <!-- Certifications Panel -->
+        <div class="admin-panel" id="panelCerts">
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span><i class="bi bi-award-fill me-2" style="color:var(--red)"></i>Certifications</span>
+              <button class="admin-btn-add" id="addCert"><i class="bi bi-plus-lg"></i>Add Certification</button>
+            </div>
+            <div id="certEditor"></div>
+          </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="admin-panel" id="panelPreview">
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-eye-fill me-2" style="color:var(--red)"></i>Live Resume Preview</span></div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">Live preview of your resume — exactly how it will appear when downloaded as PDF.</p>
+            <div id="livePreview"><div style="padding:24px;color:#555;font-family:sans-serif;font-size:13px;">Loading preview...</div></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title"><span><i class="bi bi-download me-2" style="color:var(--red)"></i>Export Resume</span></div>
+            <div class="d-flex gap-3 flex-wrap">
+              <button class="admin-btn-add" id="btnDownloadPDF2" onclick="document.getElementById('btnDownloadPDF').click()">
+                <i class="bi bi-file-earmark-pdf"></i>Download as PDF
+              </button>
+              <button class="admin-btn-add" onclick="document.getElementById('btnDownloadTXT').click()">
+                <i class="bi bi-file-text"></i>Download as TXT
+              </button>
+              <button class="admin-btn-add" onclick="document.getElementById('btnExport').click()">
+                <i class="bi bi-braces"></i>Export resume.json
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /admin-content -->
+    </main>
+
+  </div><!-- /editorScreen -->
+
+  <!-- Toast notification -->
+  <div class="admin-toast" id="adminToast"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Wire top Save button
+    document.getElementById('btnSaveTop')?.addEventListener('click', () => {
+      document.getElementById('btnSave')?.click();
+    });
+  </script>
+</body>
+</html>

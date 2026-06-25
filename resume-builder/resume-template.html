@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gulshan Kumar — Resume</title>
+  <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+<!-- ═══ TOOLBAR (hidden in print) ════════════════════════════ -->
+<div id="toolbar">
+  <span class="tb-logo">&#128196; Resume Builder</span>
+  <div class="tb-sep"></div>
+  <button class="tb-btn tb-pdf"  onclick="PDFGen.download()">&#11015; Download PDF</button>
+  <button class="tb-btn tb-docx" onclick="DOCXGen.download()">&#11015; Download DOCX</button>
+  <span class="tb-hint">Ctrl+P &rarr; Save as PDF</span>
+</div>
+<script>
+(function () {
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'doc') {
+    const tb   = document.getElementById('toolbar');
+    tb.style.background = '#2b579a';
+    tb.querySelector('.tb-logo').innerHTML = '&#128196; Word Document Preview';
+    tb.querySelector('.tb-pdf').style.display  = 'none';
+    tb.querySelector('.tb-sep').style.display  = 'none';
+    tb.querySelector('.tb-hint').style.display = 'none';
+    tb.querySelector('.tb-docx').textContent   = '⬇ Download Word (.doc)';
+    document.title = 'Gulshan Kumar — Word Resume';
+  }
+}());
+</script>
+
+<!-- ═══ A4 PAPER ══════════════════════════════════════════════ -->
+<div id="page-wrapper">
+  <div id="resume">
+    <p style="color:#ccc;padding:60pt 0;text-align:center;">Loading&hellip;</p>
+  </div>
+</div>
+
+<script src="pdf-generator.js"></script>
+<script src="docx-generator.js"></script>
+
+<script>
+'use strict';
+
+/* ─── Inline styles shared across all elements ─────────────── */
+const S = {
+  name:     'font-family:Arial,sans-serif;font-size:26pt;font-weight:700;line-height:1.05;color:#000;margin:0 0 5pt;display:block;',
+  contact:  'font-family:Arial,sans-serif;font-size:9.5pt;color:#000;line-height:1.4;margin:0 0 12pt;display:block;',
+  link:     'color:#1155CC;text-decoration:none;',
+  secTitle: 'display:block;font-family:Arial,sans-serif;font-size:9.5pt;font-weight:700;font-variant:small-caps;letter-spacing:0.4px;color:#000;border-bottom:1px solid #000;padding-bottom:1.5pt;margin:8pt 0 4pt;',
+  /* table used for ALL two-column rows */
+  tbl:      'width:100%;border-collapse:collapse;margin:0;padding:0;',
+  tdL:      'padding:0;vertical-align:baseline;',
+  tdR:      'padding:0;text-align:right;white-space:nowrap;vertical-align:baseline;width:36%;',
+  /* institution / role — bold */
+  instL:    'font-size:10pt;font-weight:700;color:#000;',
+  instR:    'font-size:10pt;font-weight:700;color:#000;',
+  /* sub-row — regular */
+  subL:     'font-size:9.5pt;font-weight:400;color:#000;',
+  subR:     'font-size:9.5pt;font-weight:400;color:#000;',
+  /* experience header */
+  expR:     'font-size:10pt;font-weight:700;color:#000;',
+  expDate:  'font-size:9.5pt;font-weight:700;color:#000;',
+  /* bullets */
+  ul:       'margin:3pt 0 0 0;padding-left:18pt;list-style-type:disc;',
+  li:       'font-size:9.5pt;line-height:1.4;color:#000;margin-bottom:1.5pt;',
+  /* skills */
+  skList:   'list-style:none;margin:0;padding:0;',
+  skItem:   'font-size:9.5pt;line-height:1.4;color:#000;margin-bottom:2pt;',
+  skBullet: 'font-size:7.5pt;margin-right:6pt;vertical-align:top;display:inline-block;margin-top:1.5pt;',
+  skCat:    'font-weight:700;',
+};
+
+/* ─── Boot ──────────────────────────────────────────────────── */
+(async () => {
+  let data;
+  try {
+    const r = await fetch('./resume.json?v=' + Date.now());
+    if (!r.ok) throw new Error();
+    data = await r.json();
+  } catch {
+    data = FALLBACK;
+  }
+  window._resumeData = data;
+  render(data);
+  if (new URLSearchParams(location.search).get('autoprint')) {
+    window.print();
+  }
+})();
+
+/* ─── Renderer ──────────────────────────────────────────────── */
+function render(d) {
+  const p  = d.personal || {};
+
+  /* Contact */
+  const cp = [
+    p.location && esc(p.location),
+    p.phone    && esc(p.phone),
+    p.email    && `<a style="${S.link}" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`,
+    p.linkedin && `<a style="${S.link}" href="${esc(p.linkedin.url)}" target="_blank">${esc(p.linkedin.label)}</a>`,
+    p.github   && `<a style="${S.link}" href="${esc(p.github.url)}"   target="_blank">${esc(p.github.label)}</a>`
+  ].filter(Boolean).join(' | ');
+
+  /* ── Education ── */
+  const eduHTML = (d.education || []).map(e => `
+<table style="${S.tbl}margin-bottom:3pt;">
+  <tr>
+    <td style="${S.tdL}${S.instL}">${esc(e.institution)}</td>
+    <td style="${S.tdR}${S.instR}">${esc(e.location)}</td>
+  </tr>
+  <tr>
+    <td style="${S.tdL}${S.subL}">${e.degreeHtml || esc(e.degree)}</td>
+    <td style="${S.tdR}${S.subR}">${esc(e.period)}</td>
+  </tr>
+</table>`).join('');
+
+  /* ── Experience ── */
+  const expHTML = (d.experience || []).map(e => `
+<div style="margin-bottom:8pt;">
+  <table style="${S.tbl}margin-bottom:2pt;">
+    <tr>
+      <td style="${S.tdL}${S.expR}"><b>${esc(e.role)}</b> | <b>${esc(e.company)}</b></td>
+      <td style="${S.tdR}${S.expDate}"><b>${esc(e.period)}</b></td>
+    </tr>
+  </table>
+  <ul style="${S.ul}">${(e.bullets || []).map(b => `<li style="${S.li}">${esc(b)}</li>`).join('')}</ul>
+</div>`).join('');
+
+  /* ── Skills ── */
+  const skillsHTML = `<ul style="${S.skList}">
+${(d.skillCategories || []).map(s => `
+  <li style="${S.skItem}">
+    <span style="${S.skBullet}">&#9679;</span>
+    <span><span style="${S.skCat}">${esc(s.name)}:</span> ${esc(s.items)}</span>
+  </li>`).join('')}
+</ul>`;
+
+  /* ── Projects ── */
+  const projHTML = (d.projects || []).map(pr => `
+<div style="margin-bottom:5pt;">
+  <div style="font-size:10pt;font-weight:700;color:#000;margin-bottom:2pt;">
+    ${esc(pr.title)}${pr.github
+      ? ` | <a style="${S.link}font-weight:400;" href="${esc(pr.github)}" target="_blank">Github</a>`
+      : ''}
+  </div>
+  <ul style="${S.ul}">${(pr.bullets || []).map(b => `<li style="${S.li}">${esc(b)}</li>`).join('')}</ul>
+</div>`).join('');
+
+  /* ── Simple lists ── */
+  const achHTML  = simpleList(d.achievements);
+  const certHTML = simpleList(d.certifications);
+  const hlHTML   = simpleList(d.keyHighlights);
+
+  /* ── Inject ── */
+  document.getElementById('resume').innerHTML = `
+<span style="${S.name}">${esc(p.name)}</span>
+<span style="${S.contact}">${cp}</span>
+
+${sec('Education',      eduHTML)}
+${sec('Experience',     expHTML)}
+${sec('Skills',         skillsHTML)}
+${sec('Projects',       projHTML)}
+${sec('Achievements',   achHTML)}
+${sec('Certifications', certHTML)}
+${sec('Key Highlights', hlHTML)}`;
+}
+
+/* ─── Helpers ───────────────────────────────────────────────── */
+function sec(title, body) {
+  return `<div style="margin-bottom:6pt;"><span style="${S.secTitle}">${title}</span>${body}</div>`;
+}
+
+function simpleList(arr) {
+  if (!arr || !arr.length) return '';
+  return `<ul style="${S.ul}">${arr.map(i => `<li style="${S.li}">${esc(i)}</li>`).join('')}</ul>`;
+}
+
+/* Escape HTML — preserves already-safe HTML in degreeHtml field */
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ─── Inline fallback (used when file:// fetch fails) ───────── */
+const FALLBACK = {
+  personal: {
+    name: "Gulshan Kumar", location: "Mumbai, India",
+    phone: "+91-958-021-5026", email: "gulshanrajnk@gmail.com",
+    linkedin: { url: "https://linkedin.com/in/gulshankumar", label: "Linkedin" },
+    github:   { url: "https://github.com/gulshankumar",      label: "Github"   }
+  },
+  education: [
+    { institution: "TMV University", location: "Pune, India",    degreeHtml: "Bachelor of Computer Applications | Computer Science", period: "05/2023 - 2025" },
+    { institution: "HSC",            location: "UP Board, India", degreeHtml: "XII<sup>th</sup> | Percentage: 51%",                  period: "04/2017 - 05/2019" },
+    { institution: "SSC School",     location: "UP Board, India", degreeHtml: "X<sup>th</sup> | CGPA: 8.5",                         period: "05/2015 - 05/2017" }
+  ],
+  experience: [
+    {
+      role: "Data Engineer", company: "Affix Center", period: "Oct 2025 - Present",
+      bullets: [
+        "Built and deployed end-to-end ETL pipelines using Python and SQL, enabling efficient data ingestion, transformation, and loading across structured data sources, reducing processing time by ~30%.",
+        "Designed scalable data workflows integrating data ingestion from multiple sources, applying transformation logic, and loading into analytics-ready datasets for Power BI dashboards.",
+        "Optimized complex SQL queries (CTEs, window functions, joins) achieving a 20% improvement in query performance and reducing report generation time significantly.",
+        "Implemented robust data quality validation, logging, and monitoring systems to ensure pipeline reliability and data integrity across batch processing workflows.",
+        "Automated data processing and reporting workflows, eliminating ~5+ hours of manual effort per week and improving operational efficiency.",
+        "Developed data models and analytics-ready datasets consumed by BI teams for business reporting and decision-making."
+      ]
+    },
+    {
+      role: "Systems Engineer – Automation & Data Operations", company: "Netcore Cloud", period: "Apr 2025 - Oct 2025",
+      bullets: [
+        "Developed Python, PowerShell, and Shell automation scripts that streamlined cross-platform data operations across Windows, Linux, and macOS environments, reducing manual intervention by ~40%.",
+        "Automated CSV-based data processing pipelines and built reporting dashboards, enabling faster access to operational insights for stakeholders.",
+        "Processed and analyzed system-generated log data for monitoring and operational analysis, improving incident detection response time.",
+        "Designed automation workflows for OS patch scheduling, system restarts, and application deployment, increasing infrastructure reliability.",
+        "Monitored enterprise infrastructure using Zabbix, performing log data analysis and proactive alerting to minimize downtime."
+      ]
+    },
+    {
+      role: "IT Executive – System & Monitoring Operations", company: "Epigeneres Biotech Pvt Ltd", period: "Mar 2023 - Mar 2025",
+      bullets: [
+        "Managed Windows Server environments and enterprise networks, ensuring 99%+ uptime for critical business systems.",
+        "Supported system data processing workflows and operational reporting, contributing to performance tracking and compliance audits.",
+        "Assisted in building automation scripts for system monitoring, reducing manual monitoring effort and improving response times.",
+        "Maintained data security and compliance standards across enterprise systems."
+      ]
+    },
+    {
+      role: "Desktop Support Engineer", company: "Thoughtsol InfoTech", period: "Jun 2022 - Feb 2023",
+      bullets: [
+        "Provided Level-1/2 technical support for Windows/Linux systems across enterprise environments.",
+        "Managed user accounts and access control via Active Directory; supported system monitoring and troubleshooting workflows."
+      ]
+    }
+  ],
+  skillCategories: [
+    { name: "Programming & Scripting", items: "Python (Pandas, NumPy, Automation), SQL (Joins, CTEs, Window Functions, Query Optimization), PowerShell, Shell Scripting (Linux/Bash)" },
+    { name: "Data Engineering",        items: "ETL Pipelines, Data Pipeline Development, Data Ingestion, Data Transformation, Data Integration, Batch Processing, Real-Time Processing Concepts, Data Quality Validation, Workflow Automation" },
+    { name: "Big Data & Orchestration",items: "Apache Airflow (DAG-based workflows), Apache Spark (PySpark basics), Data Lake Concepts, Scalable Pipeline Design" },
+    { name: "Cloud & Storage",         items: "AWS S3 (Cloud Object Storage), Data Warehousing Concepts" },
+    { name: "Databases",               items: "PostgreSQL, MySQL, Query Optimization, Performance Tuning, Data Modeling" },
+    { name: "Monitoring & Tools",      items: "Zabbix, Log Data Processing, Git, GitHub, Jupyter Notebook, Power BI, Excel" }
+  ],
+  projects: [
+    {
+      title: "Global Banking Data ETL Pipeline", github: "https://github.com/gulshankumar",
+      bullets: [
+        "Architected a multi-source ETL pipeline using Python and SQL to ingest, transform, and integrate banking data from heterogeneous sources into a centralized data store.",
+        "Applied Pandas-based data transformation and processing logic with robust data quality validation, error logging, and workflow tracking, ensuring pipeline reliability.",
+        "Implemented batch processing mechanisms and data integration patterns aligned with real-world data warehousing requirements."
+      ]
+    },
+    {
+      title: "Active Directory Self-Service Password Reset (SSPR) – Python Automation", github: "https://github.com/gulshankumar",
+      bullets: [
+        "Built a Python-based automation tool with LDAP authentication, reducing IT help desk ticket volume by automating a high-frequency manual process.",
+        "Implemented secure audit logging and monitoring to track all automation actions, ensuring compliance and operational visibility."
+      ]
+    }
+  ],
+  achievements: [
+    "Improved SQL query performance by ~20%, reducing report generation time in production environments.",
+    "Built and deployed end-to-end ETL pipelines, reducing data processing time by ~30%.",
+    "Automated data workflows and reporting tasks, saving 5+ hours per week of manual effort.",
+    "Successfully transitioned career from Desktop Support → Automation → Data Engineering within ~2 years.",
+    "Developed scalable data pipelines and analytics datasets used for business reporting (Power BI).",
+    "Hands-on experience with Apache Airflow (DAG workflows) and AWS S3, building production-ready solutions"
+  ],
+  certifications: [
+    "IBM Data Engineering Professional Certificate",
+    "Hardware & Networking – Jetking Institute"
+  ],
+  keyHighlights: [
+    "~1.2 years of dedicated Data Engineering experience: ETL pipelines, data ingestion, transformation, and workflow automation.",
+    "Hands-on with AWS S3, Apache Airflow (DAG orchestration), and Apache Spark for modern data engineering solutions.",
+    "Strong Python + SQL foundation with practical experience in scalable pipeline design and data quality validation.",
+    "Career progression from IT Operations → Automation Engineering → Data Engineering — demonstrating continuous upskilling.",
+    "Open to relocate to Delhi NCR, Noida, or Gurgaon for the right opportunity."
+  ]
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gulshan Kumar — Data Engineer specializing in ETL pipelines, PostgreSQL, Python, and enterprise data warehousing solutions.">
+  <meta name="keywords" content="Data Engineer, ETL, PostgreSQL, Python, Power BI, SQL, Data Warehouse, Apache Airflow, AWS S3">
+  <meta name="author" content="Gulshan Kumar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gulshankumar.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gulshan Kumar — Data Engineer">
+  <meta property="og:description" content="Data Engineer specializing in ETL pipelines, PostgreSQL, Python, and enterprise data warehousing solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gulshankumar.dev/">
+  <meta property="og:image" content="https://gulshankumar.dev/assets/images/profile.PNG">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Gulshan Kumar Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gulshan Kumar — Data Engineer">
+  <meta name="twitter:description" content="Data Engineer specializing in ETL pipelines, PostgreSQL, Python, and enterprise data warehousing solutions.">
+  <meta name="twitter:image" content="https://gulshankumar.dev/assets/images/profile.PNG">
+
+  <title>Gulshan Kumar — Data Engineer</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e53e3e'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='white'>GK</text></svg>">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gulshan Kumar",
+    "jobTitle": "Data Engineer",
+    "description": "Data Engineer specializing in ETL pipelines, PostgreSQL, Python, and enterprise data warehousing solutions.",
+    "email": "gulshanrajnk@gmail.com",
+    "url": "https://gulshankumar.dev/",
+    "sameAs": [
+      "https://github.com/gulshankumar",
+      "https://linkedin.com/in/gulshankumar"
+    ],
+    "knowsAbout": ["ETL Pipelines", "PostgreSQL", "Python", "Power BI", "SQL", "Data Warehousing", "Apache Airflow", "AWS S3", "Apache Spark"]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (utilities + grid only, no components conflicts) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Portfolio CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#home" class="skip-link">Skip to main content</a>
+
+<!-- ══════════════════════════════════════════
+     PAGE LOADER
+══════════════════════════════════════════ -->
+<div id="pageLoader">
+  <div class="loader-inner">
+    <div class="loader-logo-text">GK.</div>
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Portfolio</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BACK TO TOP
+══════════════════════════════════════════ -->
+<button id="backToTop" aria-label="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- ══════════════════════════════════════════
+     MOBILE NAV OVERLAY
+══════════════════════════════════════════ -->
+<div class="mobile-nav-overlay" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+    <i class="bi bi-x-lg"></i>
+  </button>
+  <a href="#home"        onclick="closeMobileNav()">Home</a>
+  <a href="#about"       onclick="closeMobileNav()">About</a>
+  <a href="#skills"      onclick="closeMobileNav()">Skills</a>
+  <a href="#experience"  onclick="closeMobileNav()">Experience</a>
+  <a href="#projects"    onclick="closeMobileNav()">Projects</a>
+  <a href="#education"      onclick="closeMobileNav()">Education</a>
+  <a href="#achievements"  onclick="closeMobileNav()">Achievements</a>
+  <a href="#contact"        onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+
+    <!-- Brand -->
+    <a href="#home" class="nav-brand">
+      <div class="nav-brand-name">Gulshan <span id="navLastName">Kumar</span></div>
+      <div class="nav-brand-sub" id="navSubTitle">Data Engineer</div>
+    </a>
+
+    <!-- Links -->
+    <div class="nav-links">
+      <a href="#home"       class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Resume Button -->
+    <!-- <button id="downloadResume" class="nav-resume-btn" onclick="ResumeFormatPicker.show(this)">
+      <i class="bi bi-download"></i> Download Resume
+    </button> -->
+
+    <!-- Hamburger -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════ -->
+<section id="home">
+  <!-- Social Sidebar (desktop only) -->
+  <div class="hero-social-sidebar" aria-label="Social media links">
+    <a href="#" id="sidebarLinkedin" class="sidebar-social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+    <a href="#" id="sidebarGithub"   class="sidebar-social-link" aria-label="GitHub"   target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+    <a href="#" id="sidebarEmail"    class="sidebar-social-link" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+  </div>
+
+  <div class="hero" style="min-height:100vh;padding-top:110px;padding-bottom:60px;">
+
+    <!-- Left Content -->
+    <div class="hero-content">
+      <p class="hero-greeting" data-anim="up">Hi, I'm</p>
+
+      <h1 class="hero-name" data-anim="up" style="transition-delay:.08s">
+        <span class="name-first" id="heroFirstName">Gulshan</span>&nbsp;<span class="name-last" id="heroLastName">Kumar</span>
+      </h1>
+
+      <h2 class="hero-role" data-anim="up" style="transition-delay:.16s" id="heroTitle">Data Engineer</h2>
+
+      <p class="hero-desc" data-anim="up" style="transition-delay:.22s" id="heroSubtitle">
+        I build scalable data pipelines, design efficient data systems, and turn raw data into meaningful insights.
+      </p>
+
+      <div class="hero-cta" data-anim="up" style="transition-delay:.28s">
+        <button id="heroResumeBtn" class="btn-red" onclick="ResumeFormatPicker.show(this)">
+          <i class="bi bi-download"></i> Download Resume
+        </button>
+        <a href="#contact" class="btn-outline">
+          Hire Me <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats" id="heroStats" data-anim="up" style="transition-delay:.35s">
+        <!-- Injected by resume-renderer.js, fallback below -->
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i class="bi bi-clock-fill"></i></div>
+          <div>
+            <div class="hero-stat-val" data-count="3" data-decimals="0" data-suffix="+">3+</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i class="bi bi-folder-fill"></i></div>
+          <div>
+            <div class="hero-stat-val" data-count="20" data-decimals="0" data-suffix="+">20+</div>
+            <div class="hero-stat-label">Projects Completed</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i class="bi bi-cpu-fill"></i></div>
+          <div>
+            <div class="hero-stat-val" data-count="15" data-decimals="0" data-suffix="+">15+</div>
+            <div class="hero-stat-label">Technologies</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i class="bi bi-heart-fill"></i></div>
+          <div>
+            <div class="hero-stat-val" data-count="100" data-decimals="0" data-suffix="%">100%</div>
+            <div class="hero-stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="hero-image-wrap" data-anim="zoom" style="transition-delay:.15s">
+      <div class="hero-img-glow"></div>
+      <div class="hero-img-bg">
+        <div class="hero-img-inner">
+          <img src="assets/images/profile.PNG" alt="Gulshan Kumar — Data Engineer" id="profileImg" loading="eager">
+          <div class="hero-img-placeholder" id="profilePlaceholder" style="display:none">GK</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT SECTION
+══════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-wrap" style="padding-top:70px;padding-bottom:70px;">
+    <div class="about-wrap">
+
+      <!-- Left -->
+      <div class="about-left" data-anim="left">
+        <div class="section-title" style="margin-bottom:20px;font-size:26px;">
+          About Me <span class="section-dot"></span>
+        </div>
+        <p class="about-desc" id="aboutDesc">
+          Data Engineer with a passion for designing, building, and maintaining robust data pipelines and warehouses. Skilled in SQL, Python, ETL, and cloud technologies. I enjoy solving complex data problems and turning data into actionable insights.
+        </p>
+        <a href="#contact" class="btn-know-more">Know More <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <!-- Right: Info Grid -->
+      <div class="about-info-grid" data-anim="right">
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-person-fill"></i></div>
+          <div>
+            <div class="about-info-label">Name</div>
+            <div class="about-info-value" id="aboutName">Gulshan Kumar</div>
+          </div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div class="about-info-label">Email</div>
+            <div class="about-info-value" id="aboutEmail" style="font-size:11.5px;word-break:break-all;">gulshanrajnk@gmail.com</div>
+          </div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div class="about-info-label">Location</div>
+            <div class="about-info-value" id="aboutLocation">Mumbai, India</div>
+          </div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-circle-fill" style="font-size:10px;color:#4ade80"></i></div>
+          <div>
+            <div class="about-info-label">Availability</div>
+            <div class="about-info-value available" id="aboutAvail">Open to Work</div>
+          </div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-briefcase-fill"></i></div>
+          <div>
+            <div class="about-info-label">Experience</div>
+            <div class="about-info-value" id="aboutExperience">3+ Years</div>
+          </div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-icon"><i class="bi bi-lightning-fill"></i></div>
+          <div>
+            <div class="about-info-label">Freelance</div>
+            <div class="about-info-value">Available</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SKILLS SECTION
+══════════════════════════════════════════ -->
+<section id="skills" style="background:var(--bg-section);">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2 class="section-title">Skills <span class="section-dot"></span></h2>
+      </div>
+      <a href="#skills" class="section-link">View All Skills <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     EXPERIENCE SECTION
+══════════════════════════════════════════ -->
+<section id="experience" class="experience-section">
+  <div class="section-wrap">
+    <div class="section-head">
+      <h2 class="section-title">Experience <span class="section-dot"></span></h2>
+      <button id="btnViewAllExp" class="section-link" style="background:none;border:none;cursor:pointer;">View All Experience <i class="bi bi-arrow-right" id="btnViewAllExpIcon"></i></button>
+    </div>
+    <div class="exp-timeline" id="experienceTimeline">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROJECTS SECTION
+══════════════════════════════════════════ -->
+<section id="projects" style="background:var(--bg-section);">
+  <div class="section-wrap">
+    <div class="section-head">
+      <h2 class="section-title">Projects <span class="section-dot"></span></h2>
+      <a href="#projects" class="section-link">View All Projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="projects-filters" id="projectFilters" role="group" aria-label="Project category filter">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     EDUCATION SECTION
+══════════════════════════════════════════ -->
+<section id="education" class="edu-section">
+  <div class="section-wrap">
+    <div class="section-head">
+      <h2 class="section-title">Education <span class="section-dot"></span></h2>
+    </div>
+    <div id="educationContainer" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CERTIFICATIONS SECTION
+══════════════════════════════════════════ -->
+<section id="certifications" style="background:var(--bg-section);">
+  <div class="section-wrap">
+    <div class="section-head">
+      <h2 class="section-title">Certifications <span class="section-dot"></span></h2>
+    </div>
+    <div class="cert-grid" id="certGrid">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ACHIEVEMENTS SECTION
+══════════════════════════════════════════ -->
+<section id="achievements" style="background:var(--bg);">
+  <div class="section-wrap">
+    <div class="section-head">
+      <h2 class="section-title">Achievements <span class="section-dot"></span></h2>
+    </div>
+    <div id="achievementsContainer" class="achievements-grid">
+      <!-- Injected by resume-renderer.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT SECTION
+══════════════════════════════════════════ -->
+<section id="contact" class="contact-section">
+  <div class="section-wrap">
+    <div class="section-head" style="margin-bottom:32px;">
+      <div>
+        <h2 class="section-title" id="contactHeading">Contact <span class="section-dot"></span></h2>
+        <p style="font-size:14px;color:var(--gray);margin-top:8px;" id="contactSubheading">I'm always open to discussing new projects and opportunities.</p>
+      </div>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Info Card -->
+      <div class="contact-info" data-anim="left">
+        <h3 class="contact-info-title">Contact Information</h3>
+        <div class="contact-row">
+          <div class="contact-row-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div class="contact-row-label">Email</div>
+            <div class="contact-row-val">
+              <a href="mailto:gulshankumar@dataengineer.io" id="contactEmailLink" data-contact-email>gulshankumar@dataengineer.io</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="contact-row-label">Phone</div>
+            <div class="contact-row-val" id="contactPhone">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div class="contact-row-label">Location</div>
+            <div class="contact-row-val" id="contactLocation">Bengaluru, India</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><i class="bi bi-circle-fill" style="font-size:10px;color:#4ade80"></i></div>
+          <div>
+            <div class="contact-row-label">Status</div>
+            <div class="contact-row-val" id="contactAvail" style="color:#4ade80;">Open to Opportunities</div>
+          </div>
+        </div>
+        <div class="contact-social">
+          <a href="#" id="contactGithub"   class="contact-social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" id="contactLinkedin" class="contact-social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" id="contactTwitter"  class="contact-social-link" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="contact-form-card" data-anim="right">
+        <h3 class="contact-form-title">Send me a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Your Name</label>
+              <input type="text" id="contactName" class="form-input" placeholder="John Doe" required aria-required="true" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactEmailInput">Email Address</label>
+              <input type="email" id="contactEmailInput" class="form-input" placeholder="john@company.com" required aria-required="true" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" class="form-input" placeholder="Data Engineering Opportunity">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Message</label>
+            <textarea id="contactMessage" class="form-input" rows="5" placeholder="Tell me about your project or opportunity..." required aria-required="true"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send Message <i class="bi bi-send"></i>
+          </button>
+          <div id="formFeedback" class="form-feedback" role="alert"></div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+
+    <!-- Brand -->
+    <div>
+      <div class="footer-brand-name"><span id="footerFirstName">Gulshan</span> <span style="color:var(--red)" id="footerLastName">Kumar</span></div>
+      <div class="footer-brand-role" id="footerTitle">Data Engineer</div>
+      <p class="footer-brand-desc">Building data solutions that drive business growth and create meaningful impact at enterprise scale.</p>
+      <div class="footer-social">
+        <a href="#" id="footerGithub"   class="footer-social-link" aria-label="GitHub"   target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+        <a href="#" id="footerLinkedin" class="footer-social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+        <a href="#" id="footerEmail"    class="footer-social-link" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        <a href="#" id="footerTwitter"  class="footer-social-link" aria-label="Twitter"  target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="footer-col-title">Quick Links</h4>
+      <div class="footer-nav-links">
+        <a href="#home"        class="footer-nav-link">Home <i class="bi bi-chevron-right"></i></a>
+        <a href="#about"       class="footer-nav-link">About <i class="bi bi-chevron-right"></i></a>
+        <a href="#skills"      class="footer-nav-link">Skills <i class="bi bi-chevron-right"></i></a>
+        <a href="#experience"  class="footer-nav-link">Experience <i class="bi bi-chevron-right"></i></a>
+        <a href="#projects"    class="footer-nav-link">Projects <i class="bi bi-chevron-right"></i></a>
+        <a href="#contact"     class="footer-nav-link">Contact <i class="bi bi-chevron-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <h4 class="footer-col-title">Contact Info</h4>
+      <div class="footer-contact-item">
+        <i class="bi bi-envelope-fill"></i>
+        <a href="mailto:gulshankumar@dataengineer.io" id="footerEmailLink">
+          <span id="footerEmailText">gulshankumar@dataengineer.io</span>
+        </a>
+      </div>
+      <div class="footer-contact-item">
+        <i class="bi bi-telephone-fill"></i>
+        <span>+91 98765 43210</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span id="footerLocationText">Bengaluru, India</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="bi bi-circle-fill" style="color:#4ade80;font-size:8px"></i>
+        <span style="color:#4ade80;font-size:12px;font-weight:600">Open to Work</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div>
+      <h4 class="footer-col-title">Let's Work Together</h4>
+      <p class="footer-cta-desc">I'm open to new opportunities. Let's build something amazing together!</p>
+      <a href="#contact" class="footer-cta-btn">
+        Contact Me <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <span>&copy; 2025 <strong id="footerCopyName">Gulshan Kumar</strong>. All Rights Reserved.</span>
+    <span>Designed with <i class="bi bi-heart-fill"></i> using HTML, CSS, JS</span>
+    <span><a href="admin.html" style="opacity:0.3;font-size:10px" aria-label="Admin">&#x25CF;</a></span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     RESUME FORMAT PICKER MODAL
+══════════════════════════════════════════ -->
+<div id="resumePickerOverlay" style="display:none;position:fixed;inset:0;z-index:9000;" onclick="ResumeFormatPicker.close()"></div>
+<div id="resumePickerDropdown" style="display:none;position:fixed;z-index:9001;
+  background:#111;border:1px solid rgba(229,62,62,0.35);border-radius:12px;
+  padding:8px;min-width:210px;box-shadow:0 16px 48px rgba(0,0,0,0.7);">
+  <div style="padding:8px 12px 6px;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:1.5px;">Choose Format</div>
+  <button class="rfp-btn" onclick="ResumeFormatPicker.pick('pdf')">
+    <i class="bi bi-file-pdf-fill" style="color:#e53e3e;font-size:18px;"></i>
+    <div>
+      <div style="font-weight:600;font-size:13px;color:#f0f0f0;">PDF</div>
+      <div style="font-size:11px;color:#666;">Print to PDF via browser</div>
+    </div>
+  </button>
+  <button class="rfp-btn" onclick="ResumeFormatPicker.pick('word')">
+    <i class="bi bi-file-earmark-word-fill" style="color:#2b7cd3;font-size:18px;"></i>
+    <div>
+      <div style="font-weight:600;font-size:13px;color:#f0f0f0;">Word (DOCX)</div>
+      <div style="font-size:11px;color:#666;">Download as .doc file</div>
+    </div>
+  </button>
+</div>
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/resume-renderer.js"></script>
+<script src="js/pdf-generator.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* ── Boot Renderer ─────────────────────── */
+(async () => {
+  const renderer = new ResumeRenderer();
+  await renderer.init();
+  window._resumeData = renderer.data;
+  const d = renderer.data;
+  if (!d) return;
+
+  const p = d.personal || {};
+  const s = p.social || {};
+
+  /* Navbar */
+  const navLN = document.getElementById('navLastName');
+  const navSub = document.getElementById('navSubTitle');
+  if (navLN)  navLN.textContent  = p.lastName  || 'Kumar';
+  if (navSub) navSub.textContent = p.title      || 'Data Engineer';
+
+  /* Hero fields */
+  const hFN = document.getElementById('heroFirstName');
+  const hLN = document.getElementById('heroLastName');
+  const hT  = document.getElementById('heroTitle');
+  if (hFN) hFN.textContent = p.firstName || 'Gulshan';
+  if (hLN) hLN.textContent = p.lastName  || 'Kumar';
+  if (hT)  hT.textContent  = p.title     || 'Data Engineer';
+
+  /* Hero stats from JSON */
+  const heroStats = document.getElementById('heroStats');
+  const statIcons = ['bi-clock-fill','bi-folder-fill','bi-cpu-fill','bi-heart-fill'];
+  const statLabels = ['Years Experience','Projects Completed','Technologies','Client Satisfaction'];
+  if (heroStats && d.stats) {
+    heroStats.innerHTML = d.stats.map((st, i) => `
+      <div class="hero-stat" data-anim="up" style="transition-delay:${0.35 + i*0.06}s">
+        <div class="hero-stat-icon"><i class="bi ${st.icon || statIcons[i] || 'bi-star'}"></i></div>
+        <div>
+          <div class="hero-stat-val" data-count="${st.value}" data-decimals="${st.decimals||0}" data-suffix="${st.suffix||''}">${st.value}${st.suffix||''}</div>
+          <div class="hero-stat-label">${st.label || statLabels[i] || ''}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* Social sidebar */
+  document.getElementById('sidebarLinkedin').href = s.linkedin || '#';
+  document.getElementById('sidebarGithub').href   = s.github   || '#';
+  document.getElementById('sidebarEmail').href    = s.email    || '#';
+
+  /* Contact section social */
+  const cg = document.getElementById('contactGithub');
+  const cl = document.getElementById('contactLinkedin');
+  const ct = document.getElementById('contactTwitter');
+  if (cg) cg.href = s.github   || '#';
+  if (cl) cl.href = s.linkedin || '#';
+  if (ct) ct.href = s.twitter  || '#';
+
+  /* Footer */
+  const fFN = document.getElementById('footerFirstName');
+  const fLN = document.getElementById('footerLastName');
+  if (fFN) fFN.textContent = p.firstName || 'Gulshan';
+  if (fLN) fLN.textContent = p.lastName  || 'Kumar';
+
+  document.getElementById('footerGithub').href   = s.github   || '#';
+  document.getElementById('footerLinkedin').href = s.linkedin || '#';
+  document.getElementById('footerTwitter').href  = s.twitter  || '#';
+  document.getElementById('footerEmail').href    = s.email    || '#';
+
+  const fELink = document.getElementById('footerEmailLink');
+  if (fELink) fELink.href = 'mailto:' + (p.email || '');
+
+  const copyEl = document.getElementById('footerCopyName');
+  if (copyEl) copyEl.textContent = p.name || 'Gulshan Kumar';
+
+  /* Resume buttons use ResumeFormatPicker — no href needed */
+
+  /* Animate hero counters after JSON data is injected */
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat-val[data-count]').forEach(el => {
+      if (typeof animCounter === 'function') animCounter(el);
+    });
+  }, 200);
+})();
+
+/* ── Mobile Nav ───────────────────────── */
+const _hamburger = document.getElementById('navHamburger');
+const _mobileNav = document.getElementById('mobileNav');
+_hamburger.addEventListener('click', () => {
+  _mobileNav.classList.add('open');
+  _hamburger.setAttribute('aria-expanded', 'true');
+});
+document.getElementById('mobileNavClose').addEventListener('click', closeMobileNav);
+function closeMobileNav() {
+  _mobileNav.classList.remove('open');
+  _hamburger.setAttribute('aria-expanded', 'false');
+}
+</script>
+</body>
+</html>

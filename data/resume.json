@@ -1,0 +1,295 @@
+{
+  "_v": 5,
+  "personal": {
+    "name": "Gulshan Kumar",
+    "firstName": "Gulshan",
+    "lastName": "Kumar",
+    "initials": "GK",
+    "title": "Data Engineer",
+    "titles": ["Data Engineer", "ETL Specialist", "Python Developer", "Automation Engineer", "SQL Expert"],
+    "subtitle": "Building scalable ETL pipelines, data workflows & analytics infrastructure that drive real business impact.",
+    "about": "Data Engineer with ~1.2 years of dedicated experience building end-to-end ETL pipelines, data ingestion workflows, and analytics-ready datasets for BI teams. Transitioned from IT Operations → Automation Engineering → Data Engineering within ~2 years, demonstrating rapid upskilling. Skilled in Python (Pandas, NumPy), SQL, Apache Airflow, AWS S3, PostgreSQL, and Power BI. Passionate about building production-ready data solutions that drive meaningful business insights.",
+    "highlights": [
+      "~1.2 years of dedicated Data Engineering experience: ETL pipelines, data ingestion, transformation, and workflow automation.",
+      "Hands-on with AWS S3, Apache Airflow (DAG orchestration), and Apache Spark for modern data engineering solutions.",
+      "Strong Python + SQL foundation with practical experience in scalable pipeline design and data quality validation.",
+      "Career progression from IT Operations → Automation Engineering → Data Engineering — demonstrating continuous upskilling.",
+      "Open to relocate to Delhi NCR, Noida, or Gurgaon for the right opportunity."
+    ],
+    "email": "gulshanrajnk@gmail.com",
+    "phone": "+91-958-021-5026",
+    "location": "Mumbai, India",
+    "availability": "Open to Opportunities",
+    "profileImage": "assets/images/profile.PNG",
+    "resumeFile": "assets/documents/Gulshan_Kumar_Resume.pdf",
+    "social": {
+      "github": "https://github.com/gulshankumar",
+      "linkedin": "https://linkedin.com/in/gulshankumar",
+      "twitter": "",
+      "email": "mailto:gulshanrajnk@gmail.com"
+    },
+    "linkedin": { "url": "https://linkedin.com/in/gulshankumar", "label": "Linkedin" },
+    "github":   { "url": "https://github.com/gulshankumar",      "label": "Github"   }
+  },
+  "stats": [
+    { "value": 4,   "suffix": "+", "decimals": 0, "label": "Years IT Experience",  "icon": "bi-clock-fill" },
+    { "value": 2,   "suffix": "",  "decimals": 0, "label": "Projects Completed",    "icon": "bi-folder-fill" },
+    { "value": 12,  "suffix": "+", "decimals": 0, "label": "Technologies",          "icon": "bi-cpu-fill" },
+    { "value": 100, "suffix": "%", "decimals": 0, "label": "Client Satisfaction",   "icon": "bi-heart-fill" }
+  ],
+  "skills": [
+    { "name": "Python",          "icon": "bi-filetype-py",            "level": 88, "category": "Programming & Scripting" },
+    { "name": "SQL",             "icon": "bi-file-earmark-code-fill", "level": 90, "category": "Programming & Scripting" },
+    { "name": "PowerShell",      "icon": "bi-terminal",               "level": 75, "category": "Programming & Scripting" },
+    { "name": "Shell Scripting", "icon": "bi-terminal-fill",          "level": 80, "category": "Programming & Scripting" },
+    { "name": "ETL Pipelines",   "icon": "bi-arrow-repeat",           "level": 88, "category": "Data Engineering" },
+    { "name": "Apache Airflow",  "icon": "bi-wind",                   "level": 72, "category": "Big Data & Orchestration" },
+    { "name": "Apache Spark",    "icon": "bi-lightning-fill",         "level": 65, "category": "Big Data & Orchestration" },
+    { "name": "AWS S3",          "icon": "bi-cloud-fill",             "level": 70, "category": "Cloud & Storage" },
+    { "name": "PostgreSQL",      "icon": "bi-database-fill",          "level": 83, "category": "Databases" },
+    { "name": "MySQL",           "icon": "bi-database",               "level": 75, "category": "Databases" },
+    { "name": "Power BI",        "icon": "bi-bar-chart-fill",         "level": 78, "category": "Monitoring & Tools" },
+    { "name": "Git / GitHub",    "icon": "bi-git",                    "level": 82, "category": "Monitoring & Tools" }
+  ],
+  "skillCategories": [
+    { "name": "Programming & Scripting",  "items": "Python (Pandas, NumPy, Automation), SQL (Joins, CTEs, Window Functions, Query Optimization), PowerShell, Shell Scripting (Linux/Bash)" },
+    { "name": "Data Engineering",         "items": "ETL Pipelines, Data Pipeline Development, Data Ingestion, Data Transformation, Data Integration, Batch Processing, Real-Time Processing Concepts, Data Quality Validation, Workflow Automation" },
+    { "name": "Big Data & Orchestration", "items": "Apache Airflow (DAG-based workflows), Apache Spark (PySpark basics), Data Lake Concepts, Scalable Pipeline Design" },
+    { "name": "Cloud & Storage",          "items": "AWS S3 (Cloud Object Storage), Data Warehousing Concepts" },
+    { "name": "Databases",                "items": "PostgreSQL, MySQL, Query Optimization, Performance Tuning, Data Modeling" },
+    { "name": "Monitoring & Tools",       "items": "Zabbix, Log Data Processing, Git, GitHub, Jupyter Notebook, Power BI, Excel" }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "company": "Affix Center",
+      "role": "Data Engineer",
+      "period": "Oct 2025 - Present",
+      "duration": "Current",
+      "location": "India",
+      "type": "Full-time",
+      "description": "Built and deployed end-to-end ETL pipelines using Python and SQL, enabling efficient data ingestion, transformation, and loading across structured data sources, reducing processing time by ~30%.",
+      "responsibilities": [
+        "Built and deployed end-to-end ETL pipelines using Python and SQL, enabling efficient data ingestion, transformation, and loading across structured data sources, reducing processing time by ~30%.",
+        "Designed scalable data workflows integrating data ingestion from multiple sources, applying transformation logic, and loading into analytics-ready datasets for Power BI dashboards.",
+        "Optimized complex SQL queries (CTEs, window functions, joins) achieving a 20% improvement in query performance and reducing report generation time significantly.",
+        "Implemented robust data quality validation, logging, and monitoring systems to ensure pipeline reliability and data integrity across batch processing workflows.",
+        "Automated data processing and reporting workflows, eliminating ~5+ hours of manual effort per week and improving operational efficiency.",
+        "Developed data models and analytics-ready datasets consumed by BI teams for business reporting and decision-making."
+      ],
+      "bullets": [
+        "Built and deployed end-to-end ETL pipelines using Python and SQL, enabling efficient data ingestion, transformation, and loading across structured data sources, reducing processing time by ~30%.",
+        "Designed scalable data workflows integrating data ingestion from multiple sources, applying transformation logic, and loading into analytics-ready datasets for Power BI dashboards.",
+        "Optimized complex SQL queries (CTEs, window functions, joins) achieving a 20% improvement in query performance and reducing report generation time significantly.",
+        "Implemented robust data quality validation, logging, and monitoring systems to ensure pipeline reliability and data integrity across batch processing workflows.",
+        "Automated data processing and reporting workflows, eliminating ~5+ hours of manual effort per week and improving operational efficiency.",
+        "Developed data models and analytics-ready datasets consumed by BI teams for business reporting and decision-making."
+      ],
+      "technologies": ["Python", "SQL", "PostgreSQL", "ETL", "Power BI", "Pandas", "Data Modeling"],
+      "achievements": [
+        { "metric": "~30%",   "description": "Reduction in data processing time" },
+        { "metric": "~20%",   "description": "SQL query performance improvement" },
+        { "metric": "5+ hrs", "description": "Manual effort saved per week" }
+      ]
+    },
+    {
+      "id": 2,
+      "company": "Netcore Cloud",
+      "role": "Systems Engineer – Automation & Data Operations",
+      "period": "Apr 2025 - Oct 2025",
+      "duration": "7 months",
+      "location": "India",
+      "type": "Full-time",
+      "description": "Developed Python, PowerShell, and Shell automation scripts that streamlined cross-platform data operations across Windows, Linux, and macOS environments, reducing manual intervention by ~40%.",
+      "responsibilities": [
+        "Developed Python, PowerShell, and Shell automation scripts that streamlined cross-platform data operations across Windows, Linux, and macOS environments, reducing manual intervention by ~40%.",
+        "Automated CSV-based data processing pipelines and built reporting dashboards, enabling faster access to operational insights for stakeholders.",
+        "Processed and analyzed system-generated log data for monitoring and operational analysis, improving incident detection response time.",
+        "Designed automation workflows for OS patch scheduling, system restarts, and application deployment, increasing infrastructure reliability.",
+        "Monitored enterprise infrastructure using Zabbix, performing log data analysis and proactive alerting to minimize downtime."
+      ],
+      "bullets": [
+        "Developed Python, PowerShell, and Shell automation scripts that streamlined cross-platform data operations across Windows, Linux, and macOS environments, reducing manual intervention by ~40%.",
+        "Automated CSV-based data processing pipelines and built reporting dashboards, enabling faster access to operational insights for stakeholders.",
+        "Processed and analyzed system-generated log data for monitoring and operational analysis, improving incident detection response time.",
+        "Designed automation workflows for OS patch scheduling, system restarts, and application deployment, increasing infrastructure reliability.",
+        "Monitored enterprise infrastructure using Zabbix, performing log data analysis and proactive alerting to minimize downtime."
+      ],
+      "technologies": ["Python", "PowerShell", "Shell Scripting", "Zabbix", "Linux", "CSV Processing", "Git"],
+      "achievements": [
+        { "metric": "~40%", "description": "Reduction in manual intervention" }
+      ]
+    },
+    {
+      "id": 3,
+      "company": "Epigeneres Biotech Pvt Ltd",
+      "role": "IT Executive – System & Monitoring Operations",
+      "period": "Mar 2023 - Mar 2025",
+      "duration": "2 years",
+      "location": "India",
+      "type": "Full-time",
+      "description": "Managed Windows Server environments and enterprise networks, ensuring 99%+ uptime for critical business systems while contributing to automation and data workflows.",
+      "responsibilities": [
+        "Managed Windows Server environments and enterprise networks, ensuring 99%+ uptime for critical business systems.",
+        "Supported system data processing workflows and operational reporting, contributing to performance tracking and compliance audits.",
+        "Assisted in building automation scripts for system monitoring, reducing manual monitoring effort and improving response times.",
+        "Maintained data security and compliance standards across enterprise systems."
+      ],
+      "bullets": [
+        "Managed Windows Server environments and enterprise networks, ensuring 99%+ uptime for critical business systems.",
+        "Supported system data processing workflows and operational reporting, contributing to performance tracking and compliance audits.",
+        "Assisted in building automation scripts for system monitoring, reducing manual monitoring effort and improving response times.",
+        "Maintained data security and compliance standards across enterprise systems."
+      ],
+      "technologies": ["Windows Server", "Networking", "Automation Scripts", "Monitoring", "Compliance"],
+      "achievements": [
+        { "metric": "99%+", "description": "Uptime for critical systems" }
+      ]
+    },
+    {
+      "id": 4,
+      "company": "Thoughtsol InfoTech",
+      "role": "Desktop Support Engineer",
+      "period": "Jun 2022 - Feb 2023",
+      "duration": "9 months",
+      "location": "India",
+      "type": "Full-time",
+      "description": "Provided Level-1/2 technical support for Windows/Linux systems across enterprise environments. Managed user accounts and access control via Active Directory.",
+      "responsibilities": [
+        "Provided Level-1/2 technical support for Windows/Linux systems across enterprise environments.",
+        "Managed user accounts and access control via Active Directory; supported system monitoring and troubleshooting workflows."
+      ],
+      "bullets": [
+        "Provided Level-1/2 technical support for Windows/Linux systems across enterprise environments.",
+        "Managed user accounts and access control via Active Directory; supported system monitoring and troubleshooting workflows."
+      ],
+      "technologies": ["Windows", "Linux", "Active Directory", "Troubleshooting"],
+      "achievements": []
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Global Banking Data ETL Pipeline",
+      "description": "Architected a multi-source ETL pipeline using Python and SQL to ingest, transform, and integrate banking data from heterogeneous sources into a centralized data store.",
+      "bullets": [
+        "Architected a multi-source ETL pipeline using Python and SQL to ingest, transform, and integrate banking data from heterogeneous sources into a centralized data store.",
+        "Applied Pandas-based data transformation and processing logic with robust data quality validation, error logging, and workflow tracking, ensuring pipeline reliability.",
+        "Implemented batch processing mechanisms and data integration patterns aligned with real-world data warehousing requirements."
+      ],
+      "tech": ["Python", "SQL", "Pandas", "ETL", "Data Quality", "Batch Processing"],
+      "github": "https://github.com/gulshankumar",
+      "demo": "#",
+      "gradient": "linear-gradient(135deg,#0a0a14 0%,#0d1a30 100%)",
+      "iconClass": "bi-bank",
+      "impact": "~30%",
+      "impactLabel": "Faster Processing",
+      "category": "Data Engineering",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Active Directory Self-Service Password Reset (SSPR) – Python Automation",
+      "description": "Built a Python-based automation tool with LDAP authentication, reducing IT help desk ticket volume by automating a high-frequency manual process.",
+      "bullets": [
+        "Built a Python-based automation tool with LDAP authentication, reducing IT help desk ticket volume by automating a high-frequency manual process.",
+        "Implemented secure audit logging and monitoring to track all automation actions, ensuring compliance and operational visibility."
+      ],
+      "tech": ["Python", "LDAP", "Active Directory", "Automation", "Audit Logging"],
+      "github": "https://github.com/gulshankumar",
+      "demo": "#",
+      "gradient": "linear-gradient(135deg,#140a0a 0%,#2a0d0d 100%)",
+      "iconClass": "bi-shield-lock-fill",
+      "impact": "~40%",
+      "impactLabel": "Ticket Reduction",
+      "category": "Automation",
+      "featured": true
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "Bachelor of Computer Applications",
+      "field": "Computer Science",
+      "institution": "TMV University",
+      "location": "Pune, India",
+      "period": "05/2023 - 2025",
+      "grade": "Pursuing",
+      "degreeHtml": "Bachelor of Computer Applications | Computer Science",
+      "description": "Pursuing BCA in Computer Science with focus on data systems, programming, and software engineering principles.",
+      "highlights": [
+        "Focus areas: Data Structures, Database Management Systems, Python Programming",
+        "Concurrent professional experience in Data Engineering alongside academics"
+      ]
+    },
+    {
+      "id": 2,
+      "degree": "Higher Secondary Certificate (HSC)",
+      "field": "XII — Science",
+      "institution": "HSC",
+      "location": "UP Board, India",
+      "period": "04/2017 - 05/2019",
+      "grade": "51%",
+      "degreeHtml": "XII<sup>th</sup> | Percentage: 51%",
+      "description": "Completed Class XII from UP Board, India. Percentage: 51%.",
+      "highlights": ["Percentage: 51%"]
+    },
+    {
+      "id": 3,
+      "degree": "Secondary School Certificate (SSC)",
+      "field": "X — General",
+      "institution": "SSC School",
+      "location": "UP Board, India",
+      "period": "05/2015 - 05/2017",
+      "grade": "8.5 CGPA",
+      "degreeHtml": "X<sup>th</sup> | CGPA: 8.5",
+      "description": "Completed Class X from UP Board, India. CGPA: 8.5.",
+      "highlights": ["CGPA: 8.5"]
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "name": "IBM Data Engineering Professional Certificate",
+      "issuer": "IBM / Coursera",
+      "year": "2024",
+      "icon": "bi-award-fill",
+      "color": "#0062FF",
+      "credential": "IBM-DE-PROF",
+      "label": "IBM Data Engineering Professional Certificate"
+    },
+    {
+      "id": 2,
+      "name": "Hardware & Networking",
+      "issuer": "Jetking Institute",
+      "year": "2022",
+      "icon": "bi-hdd-network-fill",
+      "color": "#FF2B2B",
+      "credential": "JETKING-HN-2022",
+      "label": "Hardware & Networking – Jetking Institute"
+    }
+  ],
+  "achievements": [
+    "Improved SQL query performance by ~20%, reducing report generation time in production environments.",
+    "Built and deployed end-to-end ETL pipelines, reducing data processing time by ~30%.",
+    "Automated data workflows and reporting tasks, saving 5+ hours per week of manual effort.",
+    "Successfully transitioned career from Desktop Support → Automation → Data Engineering within ~2 years.",
+    "Developed scalable data pipelines and analytics datasets used for business reporting (Power BI).",
+    "Hands-on experience with Apache Airflow (DAG workflows) and AWS S3, building production-ready solutions."
+  ],
+  "keyHighlights": [
+    "~1.2 years of dedicated Data Engineering experience: ETL pipelines, data ingestion, transformation, and workflow automation.",
+    "Hands-on with AWS S3, Apache Airflow (DAG orchestration), and Apache Spark for modern data engineering solutions.",
+    "Strong Python + SQL foundation with practical experience in scalable pipeline design and data quality validation.",
+    "Career progression from IT Operations → Automation Engineering → Data Engineering — demonstrating continuous upskilling.",
+    "Open to relocate to Delhi NCR, Noida, or Gurgaon for the right opportunity."
+  ],
+  "contact": {
+    "heading": "Let's Work Together",
+    "subheading": "I'm open to new opportunities in Data Engineering. Let's build something amazing together!",
+    "email": "gulshanrajnk@gmail.com",
+    "phone": "+91-958-021-5026",
+    "location": "Mumbai, India",
+    "availability": "Open to Opportunities — Can relocate to Delhi NCR / Noida / Gurgaon"
+  }
+}
